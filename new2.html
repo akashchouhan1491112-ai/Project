@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Webinar Registration - Future of AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      background: transparent;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    #backgroundImage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      object-fit: cover;
+    }
+    .form-container {
+      background: rgba(255, 255, 255, 0.1); /* very transparent */
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+      padding: 2rem;
+      width: 100%;
+      max-width: 480px;
+      animation: fadeIn 1.2s ease-in-out;
+      color: #fff; /* white text for contrast */
+      backdrop-filter: none; /* remove blur for transparency */
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .input-field {
+      transition: all 0.3s ease;
+      animation: slideUp 0.8s ease-out forwards;
+      opacity: 0;
+      transform: translateY(20px);
+      color: #fff;
+    }
+    .input-field:nth-child(1) { animation-delay: 0.2s; }
+    .input-field:nth-child(2) { animation-delay: 0.4s; }
+    .input-field:nth-child(3) { animation-delay: 0.6s; }
+    .input-field:nth-child(4) { animation-delay: 0.8s; }
+    .input-field:nth-child(5) { animation-delay: 1.0s; }
+    @keyframes slideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    label {
+      color: #e0e7ff; /* lighter text for labels */
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      background: transparent;
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      box-shadow: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    input[type="text"]::placeholder,
+    input[type="email"]::placeholder,
+    input[type="tel"]::placeholder,
+    textarea::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    textarea:focus {
+      border-color: #a3bffa;
+      box-shadow: 0 0 8px #a3bffa;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .checkbox-container {
+      animation: fadeInRight 1s ease-out 1.2s forwards;
+      opacity: 0;
+      color: #e0e7ff;
+    }
+    input[type="checkbox"] {
+      accent-color: #667eea;
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .btn-submit {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      transition: all 0.3s ease;
+      animation: pulseGlow 2s infinite;
+      width: 100%;
+      color: white;
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.125rem;
+    }
+    .btn-submit i {
+      margin-right: 0.5rem;
+      animation: spin 2s linear infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 10px rgba(102, 126, 234, 0.3); }
+      50% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.6); }
+    }
+    .btn-submit:hover {
+      animation: none;
+      background: linear-gradient(45deg, #5a67d8, #6b46c1);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+    .success-message, .loading-message {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      text-align: center;
+      font-weight: 600;
+    }
+    .success-message {
+      background: rgba(72, 187, 120, 0.8);
+      color: #e6ffed;
+      border: 1px solid #48bb78;
+      animation: bounceIn 0.6s ease-out;
+    }
+    .loading-message {
+      color: #a3bffa;
+      font-size: 1.125rem;
+    }
+    @keyframes bounceIn {
+      0% { opacity: 0; transform: scale(0.3) translateY(20px); }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .hero-image {
+      animation: rotateSlow 10s linear infinite;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+      margin-bottom: 1rem;
+    }
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <img src="https://picsum.photos/1200/800?random=1" alt="Modern office background with rows of sleek wooden desks each equipped with multiple large monitors displaying financial charts, code editors, and data analytics dashboards; ergonomic chairs with adjustable height and lumbar support; floor-to-ceiling windows allowing natural sunlight to illuminate the space with soft shadows on the polished hardwood floor; potted indoor plants like monstera and snake plants adding greenery; a large digital clock on the wall and motivational posters about innovation; subtle cable management under desks keeping the space neat; representing a professional, innovative business environment for webinars and tech professionals" id="backgroundImage" />
+  <div class="form-container">
+    <div class="text-center mb-6">
+      <h1 class="text-3xl font-bold mb-2" style="color:#fff; animation: fadeIn 1s ease-in-out 0s forwards;">Register for the Future of AI Webinar</h1>
+      <p class="text-gray-300" style="animation: fadeIn 1s ease-in-out 0.5s forwards;">Join us on October 15, 2025, to explore the latest in AI innovations.</p>
+    </div>
+    <form id="registrationForm" class="space-y-6">
+      <div class="input-field">
+        <label for="name" class="block text-sm font-medium mb-1">Full Name <span class="text-red-500">*</span></label>
+        <input type="text" id="name" placeholder="Enter your full name" required />
+      </div>
+      <div class="input-field">
+        <label for="email" class="block text-sm font-medium mb-1">Email Address <span class="text-red-500">*</span></label>
+        <input type="email" id="email" placeholder="your@email.com" required />
+      </div>
+      <div class="input-field">
+        <label for="phone" class="block text-sm font-medium mb-1">Phone Number (Optional)</label>
+        <input type="tel" id="phone" placeholder="+91 12345-67890" />
+      </div>
+      <div class="input-field">
+        <label for="company" class="block text-sm font-medium mb-1">Company/Organization (Optional)</label>
+        <input type="text" id="company" placeholder="Your company name" />
+      </div>
+      <div class="input-field">
+        <label for="interest" class="block text-sm font-medium mb-1">Areas of Interest (Optional)</label>
+        <textarea id="interest" rows="3" placeholder="Tell us what topics you're most excited about..."></textarea>
+      </div>
+      <div class="flex items-center checkbox-container">
+        <input type="checkbox" id="newsletter" />
+        <label for="newsletter" class="ml-2 text-sm">Subscribe to our newsletter for updates on future events</label>
+      </div>
+      <nav>
+      <button type="submit" class="btn-submit">
+       <a href="id.html">Register</a>
+      </button>
+      </nav>
+    </form>
+    <div id="loadingMessage" class="loading-message text-center mt-4">
+      <i class="fas fa-spinner fa-spin fa-2x text-blue-300"></i>
+      <p>Processing your registration...</p>
+    </div>
+    <div id="successMessage" class="success-message">
+      <i class="fas fa-check-circle mr-1"></i>Registration successful! Check your email for confirmation details.
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('registrationForm');
+      const successMessage = document.getElementById('successMessage');
+      const loadingMessage = document.getElementById('loadingMessage');
+      const nameField = document.getElementById('name');
+      const emailField = document.getElementById('email');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        let isValid = true;
+        const name = nameField.value.trim();
+        const email = emailField.value.trim();
+
+        if (!name) {
+          alert('Please enter your full name.');
+          isValid = false;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          alert('Please enter a valid email address.');
+          isValid = false;
+        }
+
+        if (isValid) {
+          loadingMessage.style.display = 'block';
+          successMessage.style.display = 'none';
+          form.style.display = 'none';
+
+          setTimeout(() => {
+            loadingMessage.style.display = 'none';
+            successMessage.style.display = 'block';
+            form.style.display = 'block';
+            setTimeout(() => {
+              successMessage.style.display = 'none';
+              form.reset();
+            }, 5000);
+          }, 2000);
+        }
+      });
+
+      successMessage.style.display = 'none';
+      loadingMessage.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
+</content>
+</create_file>
+</attempt_completion>

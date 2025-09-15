@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Nav Menu</title>
+    <style>
+        nav{
+            background-color: #333;
+            padding: 10px;
+        }
+        ul{
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: space-around;
+        }
+        li a{
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+        }
+        li a:hover{
+            background-color: #7e7e7e;
+            border-radius: 4px;
+        }
+        @media (max-width: 600px){
+            ul{
+                flex-direction: column;
+                align-items: center;
+            }
+            li{
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="exe.html">Positioning</a></li>
+            <li><a href="rsp.html">Responsive Grid</a></li>
+            <li><a href="hide.html">Hide on Mobile</a></li>
+            <li><a href="button.html">Button Style</a></li>
+            <li><a href="id.html">ID Card</a></li>
+        </ul>
+    </nav>
+    
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>css selector</title>
+    <style>
+        /*Element Selector*/
+        div{
+            background-color: yellow;
+        }
+        /*class selector*/
+        .red{
+            font-family: monospace;
+            font-size: larger;
+            background-color: red;
+        }
+        main{
+            background-color: bisque;
+        }
+        /*id selector*/
+        #green{
+            font-family: fantasy;
+            font-size: medium;
+            background-color: aquamarine;
+        }
+        /*child selector*/
+        div >p{
+            color: blue;
+            background-color: rgb(229, 63, 182);
+        }
+        /*universal selector*/
+        *{
+            margin: 10;
+            padding: 50;
+
+        }
+        a:hover{
+            background-color: rgb(247, 245, 245);
+        }
+        a:visited{
+            color:rgb(157, 157, 195) ;
+        }
+        article >p{
+            background-color: rgb(231, 152, 152);
+        }
+        h1{
+            background-color: beige;
+        }
+        p:hover{
+            background-color: rgb(249, 9, 9);
+        }
+        
+        
+    </style>
+</head>
+<body>
+    <center>
+    <h1>This is heading</h1></center>
+    <main class="one">
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam, ratione!
+
+    
+        </p>
+        <p>Lorem ipsum dolor sit amet.</p>
+    </main>
+    <div class="red">Hey I am here</div>
+    <article>
+        <p>
+            Lorem, ipsum dolor.
+        </p>
+    </article>
+    <div id="green"><a href="https://www.youtube.com/">Go to Youtube</a>
+    <a href="https://accounts.google.com/v3/signin/identifier?authuser=0&continue=https%3A%2F%2Fmail.google.com%2Fmail&ec=GAlAFw&hl=en-GB&service=mail&flowName=GlifWebSignIn&flowEntry=AddSession&dsh=S1242852770%3A1757758852516108">Go to Email</a>
+
+
+    </div>
+    <script>
+        
+    </script>
+    
+</body>
+</html>    

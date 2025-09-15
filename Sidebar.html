@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Side bar</title>
+    <style>
+        .cointainer{
+            display: flex;
+        }
+        .sidebar{
+            width: 200px;
+            height: 100vh;
+            background-color: lightblue;
+        }
+        .content{
+            flex: 1;
+            background-color: lightgreen;
+            height: 100vh;
+        }
+        @media (max-width: 600px){
+            .sidebar{
+                display: none;
+                /* width: 100%; */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cointainer">
+        <div class="sidebar">Sidebar</div>
+        <div class="content">Content</div>
+    </div>
+    
+</body>
+</html>
